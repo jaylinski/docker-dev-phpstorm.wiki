@@ -21,4 +21,4 @@ CMD ["php-fpm"]
 ```
 Create a `php.ini` file in your `php56` folder and insert the line `always_populate_raw_post_data=-1`.
 
-Rebuild you container, now you have installed all requirements to run Piwik within your docker setup.
+Rebuild you container, you now have installed all requirements to run Piwik within your docker setup.
