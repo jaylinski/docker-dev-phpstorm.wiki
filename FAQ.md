@@ -1,2 +1,24 @@
-## How to setup Piwik
+## How to setup Piwik with PHP 5.6 and MySQL 5.6
 
+In your `php56` `Dockerfile`, add the following code:
+```
+COPY php.ini /usr/local/etc/php/
+
+# Install modules
+RUN apt-get update && apt-get install -y \
+        nano \
+        libfreetype6-dev \
+        libjpeg62-turbo-dev \
+        libmcrypt-dev \
+        libpng12-dev \
+    && docker-php-ext-install iconv mcrypt \
+    && docker-php-ext-configure gd --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include/ \
+    && docker-php-ext-install gd \
+    && docker-php-ext-install mbstring \
+    && docker-php-ext-install pdo pdo_mysql
+
+CMD ["php-fpm"]
+```
+Create a `php.ini` file in your `php56` folder and insert the line `always_populate_raw_post_data=-1`.
+
+Rebuild you container, now you have installed all requirements to run Piwik within your docker setup.
