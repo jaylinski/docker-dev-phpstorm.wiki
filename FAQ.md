@@ -6,7 +6,6 @@ COPY php.ini /usr/local/etc/php/
 
 # Install modules
 RUN apt-get update && apt-get install -y \
-        nano \
         libfreetype6-dev \
         libjpeg62-turbo-dev \
         libmcrypt-dev \
