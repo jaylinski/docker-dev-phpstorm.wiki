@@ -21,3 +21,5 @@ CMD ["php-fpm"]
 Create a `php.ini` file in your `php56` folder and insert the line `always_populate_raw_post_data=-1`.
 
 Rebuild you container, you now have installed all requirements to run Piwik within your docker setup.
+
+When running the Piwik installer, simply insert `mysql56` as your database host. The mysql `root` password can be found in the `docker-compose.yml` file.
