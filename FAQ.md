@@ -1,5 +1,7 @@
 ## How to setup Piwik with PHP 5.6 and MySQL 5.6
 
+> Tested with Piwik 2.15.1
+
 In your `php56` `Dockerfile`, add the following code:
 ```
 COPY php.ini /usr/local/etc/php/
