@@ -25,3 +25,20 @@ Create a `php.ini` file in your `php56` folder and insert the line `always_popul
 Rebuild your container, you now have installed all requirements to run Piwik within your docker setup.
 
 When running the Piwik installer, simply insert `mysql56` as your database host. The mysql `root` password can be found in the `docker-compose.yml` file.
+
+## How can I see error logs from PHP?
+
+In your `php70` `Dockerfile`, add the following code:
+```
+COPY php.ini /usr/local/etc/php/
+```
+
+Create a `php.ini` file in your `php70` folder and insert these settings:
+
+```
+error_reporting = E_ALL
+display_errors = On
+log_errors = On
+error_log = "/dev/stderr"
+```
+Rebuild your container and tail the logs with `docker-compose logs -f php70`.
